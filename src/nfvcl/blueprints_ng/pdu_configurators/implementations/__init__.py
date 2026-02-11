@@ -9,12 +9,27 @@ from nfvcl.blueprints_ng.pdu_configurators.implementations.gnb.liteon_aio_pdu_co
 from nfvcl.blueprints_ng.pdu_configurators.implementations.generic_linux_pdu_configurator import GenericLinuxPDUConfigurator
 from nfvcl.blueprints_ng.pdu_configurators.implementations.gnb.ueransim_pdu_configurator import UERANSIMPDUConfigurator
 
+from nfvcl.blueprints_ng.pdu_configurators.implementations.ru.usrp_pdu_configurator import USRPRUPDUConfigurator
+from nfvcl.blueprints_ng.pdu_configurators.implementations.ru.aw2s_pdu_configurator import AW2SRUPDUConfigurator
+
 
 def register_pdu_implementations(pdu_manager: PDUManager):
-    pdu_manager.register_implementation("UERANSIM", UERANSIMPDUConfigurator.get_class_path())
-    pdu_manager.register_implementation("GENERIC_RAN", UERANSIMPDUConfigurator.get_class_path())
-    pdu_manager.register_implementation("GENERIC", GenericLinuxPDUConfigurator.get_class_path())
-    pdu_manager.register_implementation("LiteONAIO", LiteonAIOPDUConfigurator.get_class_path())
-    pdu_manager.register_implementation("AthonetCore", AthonetCorePDUConfigurator.get_class_path())
-    pdu_manager.register_implementation("AthonetUPF", AthonetUPFPDUConfigurator.get_class_path())
-    pdu_manager.register_implementation("AmarisoftGNB", AmariPDUConfigurator.get_class_path())
+    pdu_manager.register_implementation(
+        "UERANSIM", UERANSIMPDUConfigurator.get_class_path())
+    pdu_manager.register_implementation(
+        "GENERIC_RAN", UERANSIMPDUConfigurator.get_class_path())
+    pdu_manager.register_implementation(
+        "GENERIC", GenericLinuxPDUConfigurator.get_class_path())
+    pdu_manager.register_implementation(
+        "LiteONAIO", LiteonAIOPDUConfigurator.get_class_path())
+    pdu_manager.register_implementation(
+        "AthonetCore", AthonetCorePDUConfigurator.get_class_path())
+    pdu_manager.register_implementation(
+        "AthonetUPF", AthonetUPFPDUConfigurator.get_class_path())
+    pdu_manager.register_implementation(
+        "AmarisoftGNB", AmariPDUConfigurator.get_class_path())
+
+    pdu_manager.register_implementation(
+        "USRPRU", USRPRUPDUConfigurator.get_class_path())
+    pdu_manager.register_implementation(
+        "AW2SRU", AW2SRUPDUConfigurator.get_class_path())
